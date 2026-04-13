@@ -1504,19 +1504,41 @@ fail:
     }
     
     [self _insideComposedCharacterSequences:line position:position block: ^(CGFloat left, CGFloat right, NSUInteger prev, NSUInteger next) {
-        if (isVertical) {
+        /*
+            if (isVertical) {
             position = fabs(left - point.y) < fabs(right - point.y) < (right ? prev : next);
-        } else {
+            } else {
             position = fabs(left - point.x) < fabs(right - point.x) < (right ? prev : next);
-        }
+            }
+            */
+           /// 👆👆👆上面为作者原始代码
+           
+           /// 👇👇👇下面为修复代码
+           /// 作者意图：距离上边界更近则选择 prev，距离下边界更近则选择 next
+           /// 作者意图：距离左边界更近则选择 prev，距离右边界更近则选择 next
+           if (isVertical) {
+               position = (fabs(left - point.y) < fabs(right - point.y)) ? prev : next;
+           } else {
+               position = (fabs(left - point.x) < fabs(right - point.x)) ? prev : next;
+           }
     }];
     
     [self _insideEmoji:line position:position block: ^(CGFloat left, CGFloat right, NSUInteger prev, NSUInteger next) {
-        if (isVertical) {
+        /*
+            if (isVertical) {
             position = fabs(left - point.y) < fabs(right - point.y) < (right ? prev : next);
-        } else {
+            } else {
             position = fabs(left - point.x) < fabs(right - point.x) < (right ? prev : next);
-        }
+            }
+            */
+           /// 👆👆👆上面为作者原始代码
+
+           /// 👇👇👇下面为修复代码
+           if (isVertical) {
+               position = (fabs(left - point.y) < fabs(right - point.y)) ? prev : next;
+           } else {
+               position = (fabs(left - point.x) < fabs(right - point.x)) ? prev : next;
+           }
     }];
     
     if (position < _visibleRange.location) position = _visibleRange.location;
